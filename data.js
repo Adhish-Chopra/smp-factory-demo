@@ -3,7 +3,7 @@
 import { PGlite } from './pglite/index.js';
 import { simulator, dayOf, nextDay } from './sim.js';
 export const DEMO = true; export const signOut = () => { }; export const myId = async () => sid(me);
-const NAME = 'smp-demo-4', sid = n => '00000000-0000-0000-0000-' + String(n).padStart(12, '0');
+const NAME = 'smp-demo-5', sid = n => '00000000-0000-0000-0000-' + String(n).padStart(12, '0');
 let db, me = 1, base = Date.now(), t0 = Date.now();
 export const now = () => new Date(base + Date.now() - t0);
 async function resume(at) { base = at; t0 = Date.now(); await db.query('update app.demo_clock set fixed = null, shift = $1::timestamptz - pg_catalog.now()', [new Date(at)]); }

@@ -51,9 +51,7 @@ export function simulator({ call, sql, setClock, now, log = () => { } }) {
     for (const q of await sql(`select id, app.local_day(created_at)::text d from quotes where status = 'open' order by id`)) {
       const age = Math.round((at(day, 0) - at(q.d, 0)) / DAY); if (age < 1 + hash('age', q.id) * 6) continue; await tick(1.5);
       if (hash('win', q.id) < .34) { await go(sales, 'lose_quote', { p_quote: q.id, p_reason: wpick(LOST, hash('why', q.id)) }); continue; }
-      const li = await sql(`select item_id, qty from quote_lines where quote_id = ${q.id}`), f = new Map();
-      for (const l of li) for (const e of (await go(sales, 'check_delivery', { p_item: l.item_id, p_qty: Number(l.qty) }))[0].check_delivery) { const x = f.get(e.factory_id) ?? { ok: true, days: 0 }; x.ok &&= e.possible; x.days = Math.max(x.days, e.total_days ?? 0); f.set(e.factory_id, x); }
-      const best = [...f].filter(x => x[1].ok).sort((a, b) => a[1].days - b[1].days)[0];
+      const li = await sql(`select item_id, qty::float qty from quote_lines where quote_id = ${q.id} order by id`), f = (await go(sales, 'try_order', { p_lines: li }))[0].try_order.filter(x => x.possible).sort((a, b) => a.expected < b.expected ? -1 : a.expected > b.expected ? 1 : a.factory_id - b.factory_id)[0], best = f && [f.factory_id, { days: f.days }];
       if (!best || best[1].days > 26) { await go(sales, 'lose_quote', { p_quote: q.id, p_reason: 'Delivery time too long' }); continue; }
       const o = (await go(sales, 'confirm_quote', { p_quote: q.id, p_factory: best[0], p_promised: null }))[0].confirm_quote;
       if (hash('urgent', q.id) < .04) await go(man, 'set_urgent', { p_order: o.order_id, p_urgent: true });

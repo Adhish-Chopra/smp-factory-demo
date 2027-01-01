@@ -58,3 +58,6 @@ details{margin-bottom:12px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 /* sign-in, import */
 .login{max-width:430px;margin:7vh auto;padding:0 16px;display:grid;gap:14px;justify-items:center;text-align:center}.login .card{width:100%;padding:28px;text-align:left}.login img{height:54px;display:block;margin:0 auto 18px}.login h1{margin-bottom:16px}.login .btn{width:100%;margin-top:10px;min-height:50px}.login .btn.s{width:auto;margin:0;min-height:40px}
 .steps3{margin:0 0 14px;padding-left:22px}.steps3 li{padding:5px 0}textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0;white-space:pre;overflow:auto}.foot2{margin-top:14px}.card.calm{color:var(--ok);font-weight:600}
+
+.plan{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 10px;font-weight:400}.plan:has(input:checked){border-color:var(--ink)}.plan input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none}.plan em{font-style:normal;margin-left:6px}.plan small{display:block;margin-top:4px;line-height:1.5}
+.when2{margin:0 0 14px}form #more+h2{margin-top:20px}td b{white-space:nowrap}
